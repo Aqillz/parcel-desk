@@ -342,11 +342,20 @@ export async function prune(db, now = Date.now()) {
 
 export default {
   async fetch(request, env) {
+    const url = new URL(request.url);
+    const local = ['127.0.0.1', 'localhost', '[::1]'].includes(url.hostname);
+    if (url.protocol === 'http:' && !local) {
+      url.protocol = 'https:';
+      return Response.redirect(url, 308);
+    }
+    if (env.ASSETS && (url.pathname === '/' || url.pathname === '/index.html')) {
+      return env.ASSETS.fetch(request);
+    }
     try {
       return await route(request, env);
     } catch (error) {
       if (error instanceof HttpError) return json({ error: error.message }, error.status);
-      console.error('ParcelDesk API request failed', new URL(request.url).pathname.split('/').slice(0, 3).join('/'));
+      console.error('ParcelDesk API request failed', url.pathname.split('/').slice(0, 3).join('/'));
       return json({ error: 'The service is temporarily unavailable. Try again shortly.' }, 503);
     }
   },

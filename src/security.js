@@ -88,6 +88,7 @@ export function json(data, status = 200, headers = {}) {
     status,
     headers: {
       'Cache-Control': 'no-store',
+      'Strict-Transport-Security': 'max-age=31536000',
       'X-Content-Type-Options': 'nosniff',
       'X-Frame-Options': 'DENY',
       'Referrer-Policy': 'no-referrer',

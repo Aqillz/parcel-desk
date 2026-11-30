@@ -139,6 +139,9 @@ test('live accounts use hashed generated keys and cannot use demo role switching
 
 test('demo-only mode, expiry, request bounds, and rate limits are enforced', async () => {
   const { browser, env, raw } = setup();
+  const cleartext = await worker.fetch(new Request('http://parcel-desk.example/api/demo', { method: 'POST' }), env);
+  assert.equal(cleartext.status, 308);
+  assert.equal(cleartext.headers.get('Location'), `${origin}/api/demo`);
   const client = browser();
   assert.equal((await client.request('register', { body: { name: 'Site Member' } })).status, 403);
   assert.equal((await client.request('demo', { body: { text: 'a'.repeat(2048) } })).status, 413);
