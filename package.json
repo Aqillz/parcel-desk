@@ -1,0 +1,16 @@
+{
+  "name": "parcel-desk",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Campus parcel pickup and rewards, with a private demo workspace for each visitor.",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "dev": "node scripts/dev.js",
+    "test": "node --test",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "4.169.1"
+  }
+}

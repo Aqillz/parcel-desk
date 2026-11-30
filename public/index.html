@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="ParcelDesk is a full-stack campus parcel pickup and rewards project with an interactive demo.">
+  <meta name="theme-color" content="#10392f">
+  <title>ParcelDesk | Campus parcel operations</title>
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="/" aria-label="ParcelDesk home">
+        <span class="brand-icon" aria-hidden="true">▣</span>
+        <span>ParcelDesk<small>Campus logistics</small></span>
+      </a>
+      <nav id="navigation" aria-label="Workspace"></nav>
+      <div class="sidebar-footer">
+        <span class="sidebar-caption">PORTFOLIO PROJECT</span>
+        <span>Campus pickup and rewards</span>
+      </div>
+    </aside>
+    <div class="main-shell">
+      <header class="topbar">
+        <span id="breadcrumb">Workspace / Overview</span>
+        <div id="session-actions" class="session-actions"></div>
+      </header>
+      <main id="main" tabindex="-1">
+        <p id="notice" class="notice" role="status" hidden></p>
+        <div id="content" aria-busy="true"><p class="loading">Loading ParcelDesk…</p></div>
+        <noscript><p class="notice">Enable JavaScript to use the ParcelDesk demo.</p></noscript>
+      </main>
+      <footer class="site-footer"><span>ParcelDesk</span><span>Campus parcel pickup and rewards</span></footer>
+    </div>
+  </div>
+  <dialog id="dialog" aria-labelledby="dialog-title">
+    <div class="dialog-inner">
+      <button type="button" class="close-button" aria-label="Close dialog" data-action="close">×</button>
+      <h2 id="dialog-title"></h2>
+      <p id="dialog-notice" role="status" class="notice" hidden></p>
+      <div id="dialog-content"></div>
+    </div>
+  </dialog>
+</body>
+</html>
