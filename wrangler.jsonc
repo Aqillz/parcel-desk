@@ -10,7 +10,7 @@
     {
       "binding": "DB",
       "database_name": "parcel-desk",
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_id": "96a53b75-7586-455e-816e-7593f50391c6",
       "migrations_dir": "migrations"
     }
   ],

@@ -4,6 +4,8 @@
 
 ParcelDesk gives campus desk staff a register for incoming parcels and gives students a place to request pickup, check status, access collection receipts, and spend reward points. It reworks a university coursework prototype into a full-stack web development portfolio project.
 
+[Try the live demo](https://parcel-desk.aqillz.workers.dev)
+
 ## Try the demo
 
 1. Select **Launch demo** to open a fresh workspace with sample deliveries and 85 points.
@@ -51,7 +53,7 @@ npx wrangler dev --ip 127.0.0.1
 
 ## Deploy on Cloudflare Free
 
-The frontend, API, and persistent database fit on Cloudflare Workers Free with D1. The site can use the free `workers.dev` hostname. See the current [Workers pricing](https://developers.cloudflare.com/workers/platform/pricing/) and [D1 pricing](https://developers.cloudflare.com/d1/platform/pricing/) for quotas.
+The frontend, API, and persistent database fit on Cloudflare Workers Free with D1. Use these steps to deploy a separate instance on a free `workers.dev` hostname. Check current quotas before deploying. [Workers pricing](https://developers.cloudflare.com/workers/platform/pricing/) · [D1 pricing](https://developers.cloudflare.com/d1/platform/pricing/)
 
 1. In Cloudflare, select the Workers Free plan and set up your `workers.dev` subdomain.
 2. Run the commands below from the repo. If account selection is requested, use the same Cloudflare account for both resources.
@@ -62,7 +64,7 @@ The frontend, API, and persistent database fit on Cloudflare Workers Free with D
    npx wrangler d1 create parcel-desk
    ```
 
-3. Replace the zero UUID in the `d1_databases` section of `wrangler.jsonc` with the returned `database_id`. This ID is configuration and can be committed.
+3. Replace `database_id` in the `d1_databases` section of `wrangler.jsonc` with the ID returned for your new database.
 4. Apply the schema and deploy.
 
    ```sh
